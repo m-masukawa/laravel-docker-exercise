@@ -1,0 +1,8 @@
+# 1. 届いた型紙（.env.example）をコピーして、自分用の「.env」を作る
+cp src/.env.example src/.env
+
+# 2. コンテナを起動する
+docker-compose up -d --build
+
+# 3. 【超重要】Laravelの起動キーを自動生成して.envに書き込む
+docker-compose exec app php artisan key:generate
